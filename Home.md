@@ -1,8 +1,7 @@
 # High Level Design Details
 
 ## System Architecture (For Final Version: 2.1)
-
-
+![](https://github.com/AdityaShingvi/HighlyConcurrentQueueService/blob/master/system_architecture/HighlyConcurrentQueueService.png)
 
 ## Version 1: Blocking Queue with Array
 
