@@ -46,6 +46,7 @@ This version introduces some important design changes which proved crucial to ma
 * This design scaled well and was tested from 50 threads to 5000 threads concurrently. The queue library gives a FIFO behavior along with high throughput. 
 * The enqueue/dequeue/read operations operates with O(1) time complexity
 * Latency test - (These are taken under one time performance test on a single machine and may not be accurate)
+
                  50 Threads - Avg. Enqueue Latency = 0.2 ms, Min Latency = 0 ms, Max Latency = 2 ms
                               Avg. Read Latency = 0 ms, Min Latency = 0 ms, Max Latency = 5 ms
 
