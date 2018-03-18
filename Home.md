@@ -23,8 +23,10 @@
 4. Similar to the version 1, every element was moved to the end of the queue (list) after being read once. But, due to the FIFO stye add/remove property of the queue this solution did not work and it failed to surface the newest element to the consumer if the existing queue contains all non-readable elements before adding a new one.
 5. There were a few ways this was handled, but in the long run this would cause a problem for scaling.
 6. Upto this point, I realized that the most important issue that was and would have created a huge bottle-neck while scaling was trying to use the same queue to maintain the readable and non-readable elements.
-7. This lead to the Version 2.0 which was a major design change and mp
+7. This lead to the Version 2.0 which was a major design change and overcomes the bottle-neck.
 
 ## Version 2.0: High Throughput Concurrent Queue - Using Concurrent Linked Queue
 
+### Implementation
+1. This version uses 2 separate queues, one to maintain the readable elements (which is our main queue) and another temporary queue which stores the non-readable elements.
 
