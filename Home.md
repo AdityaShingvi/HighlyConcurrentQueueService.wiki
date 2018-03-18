@@ -22,11 +22,16 @@
 3. Apart from this major change, a map was added to keep track of the elements which are read and hence are not readable for subsequent consumers. 
 4. Similar to the version 1, every element was moved to the end of the queue (list) after being read once. But, due to the FIFO stye add/remove property of the queue this solution did not work and it failed to surface the newest element to the consumer if the existing queue contains all non-readable elements before adding a new one.
 5. There were a few ways this was handled, but in the long run this would cause a problem for scaling.
-6. Upto this point, I realized that the most important issue that was and would have created a huge bottle-neck while scaling was trying to use the same queue to maintain the readable and non-readable elements.
-7. This lead to the Version 2.0 which was a major design change and overcomes the bottle-neck.
+6. Upto this point, I realized that the most important issue that would have created a huge bottle-neck in terms of scaling and concurrency was, using the same queue to maintain the readable and non-readable elements.
+7. This lead to Version 2.0 which was a major design change and overcomes the bottle-neck.
 
 ## Version 2.0: High Throughput Concurrent Queue - Using Concurrent Linked Queue
 
 ### Implementation
+This version introduces some important design changes which proved crucial to make it scalable and efficient:
 1. This version uses 2 separate queues, one to maintain the readable elements (which is our main queue) and another temporary queue which stores the non-readable elements.
+2. The Locking mechanism was removed to make the queue service highly concurrent. The queue was replaced by a ConcurrentLinkedQueue which is a non-blocking queue. The backbone of this queue is its CAS (Compare and Swap) backed operations which ensures atomicity and concurrency.
+3. Executor Service is introduced to manage thread pool and their lifecycle. This gives the flexibility to scale from 1 thread to several thousand threads very efficiently. 
+4. Scheduled Executors are introduced to handle the read timeout mechanisms within the queue library. Every read operation schedules a thread execution to be run after the specified timeout. This thread removes the element from the temporary queue and adds it back to the main queue to be read by other consumers.
+5. The dequeue operation now was done on the temporary queue as the elements were moved to temp queue after read.
 
