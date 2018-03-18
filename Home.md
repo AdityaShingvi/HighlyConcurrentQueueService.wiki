@@ -4,7 +4,7 @@
 
 ### Implementation
 
-1. The initial version uses a simple array as the backing queue (a.k.a main queue) for the library. This version does not include timeout feature (was excluded initially for simplicity giving more focus on other features.)
+1. The initial version uses a simple array as the backing queue (a.k.a main queue) for the library. This version does not include timeout feature (was excluded initially for simplicity giving more focus on all the features except with timeouts)
 2. We use Reentrant Locks on the enqueue, dequeue and read operations to prevent data loss and ensure thread safety.
 3. Two pointers, nextWriteIndex and nextReadIndex hold the next write and read index for the Producers and Consumers respectively and are updated after every enqueue and read operation.
 4. A Map is used to store the mapping of (element-Id -> index) which is populated during the enqueue operation and removed during dequeue (As dequeue operation is based on element-id and not the traditional dequeue)
