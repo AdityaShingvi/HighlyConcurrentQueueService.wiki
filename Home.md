@@ -34,4 +34,15 @@ This version introduces some important design changes which proved crucial to ma
 3. Executor Service is introduced to manage thread pool and their lifecycle. This gives the flexibility to scale from 1 thread to several thousand threads very efficiently. 
 4. Scheduled Executors are introduced to handle the read timeout mechanisms within the queue library. Every read operation schedules a thread execution to be run after the specified timeout. This thread removes the element from the temporary queue and adds it back to the main queue to be read by other consumers.
 5. The dequeue operation now was done on the temporary queue as the elements were moved to temp queue after read.
+6. Few minor improvements were made to this version to give us the final version 2.1 of this library.
 
+
+## Version 2.1: High Throughput Concurrent Queue - Using Concurrent Linked Queue (Optimized)
+1. Instead of using an additional queue for non-readable elements, the already existing map of elementId->Object was utilized.
+2. A single Executor Service was used to manage the Producers as well as the Consumers. This gave a more clear concurrent experience in terms of producing and consuming.
+3. Dequeue operation is now tied to the map removal as that is where the non-readable elements are. 
+
+## Performance Summary
+* This design scaled well and was tested from 50 threads to 5000 threads concurrently. The queue library gives a FIFO behavior along with high throughput. 
+* The enqueue/dequeue/read operations operates with O(1) time complexity
+* 
