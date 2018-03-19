@@ -43,7 +43,7 @@ This version introduces some important design changes which proved crucial to ma
 ## Version 2.1: High Throughput Concurrent Queue - Using Concurrent Linked Queue (Optimized)
 1. Instead of using an additional queue for non-readable elements, the already existing map of elementId->Object was utilized.
 2. A single Executor Service was used to manage the Producers as well as the Consumers. This gave a more clear concurrent experience in terms of producing and consuming.
-3. Dequeue operation is now tied to the map removal as that is where the non-readable elements are. 
+3. Dequeue operation is now tied to the map removal as that is where the non-readable elements are. This improved the time complexity for dequeue operation from O(n) to O(1) which is a significant improvement.
 
 ## Performance Summary
 * This design scaled well and was tested from 50 threads to 5000 threads concurrently. The queue library gives a FIFO behavior along with high throughput. 
